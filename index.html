@@ -11,20 +11,23 @@
 
 	<style>
 		:root {
-			--bg: #0b1622;
-			--panel: rgba(255, 255, 255, 0.03);
-			--text: #e6edf3;
-			--muted: #8b949e;
-			--accent: #ff6b4a;
-			--accent2: #58a6ff;
+			--bg: #1f1f1f;
+			--panel: rgba(255,255,255,0.04);
+
+			--dark: #333333;
+			--light: #d9d9d9;
+
+			--accent: #8fde9c;   /* mint */
+			--accent2: #f4762f;  /* orange */
+
 			--border: rgba(255,255,255,0.08);
 		}
 
 		body {
 			margin: 0;
-			background: radial-gradient(circle at top, #162a41, #0b1622 80%);
+			background: radial-gradient(circle at top, #2a2a2a, #1f1f1f 80%);
 			font-family: 'Inter', sans-serif;
-			color: var(--text);
+			color: var(--light);
 			min-height: 100vh;
 			overflow: hidden;
 			padding-top: 6vh;
@@ -37,7 +40,6 @@
 			grid-template-columns: 1.2fr 0.8fr;
 			align-items: center;
 			gap: 40px;
-			margin-bottom: 40px;
 		}
 
 		h1 {
@@ -46,10 +48,25 @@
 			line-height: 1;
 			margin: 0 0 15px 0;
 			letter-spacing: -1.5px;
+			color: var(--light);
 		}
 
 		.accent { color: var(--accent); }
-		.muted { color: var(--muted); font-size: 1.1rem; }
+
+		.muted {
+			color: rgba(217,217,217,0.65);
+			font-size: 1.05rem;
+		}
+
+		.label {
+			font-size: .75rem;
+			text-transform: uppercase;
+			color: var(--accent);
+			letter-spacing: 2px;
+			font-weight: 700;
+			margin-bottom: 10px;
+			display: block;
+		}
 
 		.avatar {
 			width: 220px;
@@ -59,22 +76,18 @@
 			justify-self: end;
 		}
 
-		.label {
-			font-size: .75rem;
-			text-transform: uppercase;
-			color: var(--accent2);
-			letter-spacing: 2px;
-			font-weight: 700;
-			margin-bottom: 10px;
-			display: block;
-		}
-
 		.service-card {
 			background: var(--panel);
 			border: 1px solid var(--border);
 			padding: 25px;
 			border-radius: 16px;
 			height: 100%;
+			transition: .2s;
+		}
+
+		.service-card:hover {
+			border-color: rgba(143,222,156,0.4);
+			transform: translateY(-2px);
 		}
 
 		.service-card i {
@@ -85,7 +98,7 @@
 		}
 
 		.service-card h6 { font-weight: 700; margin-bottom: 8px; }
-		.service-card p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+		.service-card p { font-size: 0.9rem; color: rgba(217,217,217,0.65); margin: 0; }
 
 		.bottom-bar {
 			position: fixed;
@@ -98,32 +111,36 @@
 		.skills-pill {
 			display: inline-flex;
 			gap: 20px;
-			background: rgba(255,255,255,0.02);
+			background: rgba(255,255,255,0.03);
 			border: 1px solid var(--border);
 			padding: 10px 30px;
 			border-radius: 50px;
 			font-size: 0.85rem;
-			color: var(--muted);
+			color: rgba(217,217,217,0.7);
 			backdrop-filter: blur(10px);
 		}
 
 		.btn-main {
 			background: var(--accent);
-			color: white;
+			color: #1f1f1f;
 			padding: 12px 30px;
 			border-radius: 10px;
-			font-weight: 600;
+			font-weight: 700;
 			text-decoration: none;
 			display: inline-block;
 			margin-top: 20px;
 			transition: 0.2s ease;
 		}
 
-		.btn-main:hover { transform: translateY(-2px); color: white; opacity: 0.9; }
+		.btn-main:hover {
+			transform: translateY(-2px);
+			opacity: 0.9;
+			color: #1f1f1f;
+		}
 
 		.btn-secondary {
 			border: 1px solid var(--border);
-			color: var(--text);
+			color: var(--light);
 			padding: 12px 22px;
 			border-radius: 10px;
 			text-decoration: none;
@@ -135,7 +152,7 @@
 
 		.btn-secondary:hover {
 			border-color: var(--accent2);
-			color: var(--text);
+			color: var(--light);
 		}
 
 	</style>
@@ -154,8 +171,8 @@
 			<h1>Github <span class="accent">pages</span></h1>
 
 			<p class="muted">
-				Full-stack web developer focused on PHP and Nette Framework.<br>
-				I build web applications, APIs and backend systems with modern tooling.
+				Full-stack developer focused on PHP and Nette Framework.<br>
+				Building web applications, APIs and backend systems.
 			</p>
 
 			<a href="mailto:zdenek.papucik@gmail.com" class="btn-main">
@@ -174,17 +191,17 @@
 
 		<img class="avatar"
 		     src="https://avatars.githubusercontent.com/u/5998929?v=4"
-		     alt="Zdeněk Papučík"/>
+		     alt="avatar"/>
 
 	</div>
 
-	<div class="row g-3">
+	<div class="row g-3 mt-4">
 
 		<div class="col-md-4">
 			<div class="service-card">
 				<i class="bi bi-code-square"></i>
-				<h6>Web Applications</h6>
-				<p>Nette Framework apps, backend logic and full-stack systems.</p>
+				<h6>Web Apps</h6>
+				<p>Nette-based applications and full-stack systems.</p>
 			</div>
 		</div>
 
@@ -192,7 +209,7 @@
 			<div class="service-card">
 				<i class="bi bi-database-fill-gear"></i>
 				<h6>Backend & APIs</h6>
-				<p>REST APIs, MySQL databases and server-side logic.</p>
+				<p>REST APIs, MySQL and server-side logic.</p>
 			</div>
 		</div>
 
@@ -200,7 +217,7 @@
 			<div class="service-card">
 				<i class="bi bi-terminal-fill"></i>
 				<h6>DevOps</h6>
-				<p>Docker, Linux servers and deployment workflows.</p>
+				<p>Docker, Linux and deployment workflows.</p>
 			</div>
 		</div>
 
